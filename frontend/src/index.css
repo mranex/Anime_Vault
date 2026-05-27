@@ -1,0 +1,393 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --color-cyber-bg: #09090e;
+  --color-cyber-card: #11111a;
+  --color-cyber-card-hover: #171724;
+  --color-cyber-cyan: #06b6d4;
+  --color-cyber-cyan-glow: rgba(6, 182, 212, 0.45);
+  --color-cyber-magenta: #d946ef;
+  --color-cyber-magenta-glow: rgba(217, 70, 239, 0.45);
+  --color-cyber-yellow: #eab308;
+  --color-cyber-yellow-glow: rgba(234, 179, 8, 0.45);
+  --color-cyber-green: #10b981;
+  --color-cyber-green-glow: rgba(16, 185, 129, 0.45);
+  --color-cyber-border: #1f1f2e;
+  --color-cyber-text: #94a3b8;
+  --color-cyber-header: #f8fafc;
+}
+
+body {
+  background-color: var(--color-cyber-bg);
+  color: var(--color-cyber-text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom premium cyber-styled scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f1f2e;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #06b6d4;
+  box-shadow: 0 0 8px rgba(6, 182, 212, 0.5);
+}
+
+/* Cyber retro scanning line animation overlay (CRT feel) */
+.scanlines {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 2;
+  background-size: 100% 3px, 3px 100%;
+  pointer-events: none;
+}
+
+/* Glow effects */
+.glow-cyan {
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.25), inset 0 0 15px rgba(6, 182, 212, 0.1);
+  border-color: rgba(6, 182, 212, 0.5);
+}
+
+.glow-magenta {
+  box-shadow: 0 0 15px rgba(217, 70, 239, 0.25), inset 0 0 15px rgba(217, 70, 239, 0.1);
+  border-color: rgba(217, 70, 239, 0.5);
+}
+
+.glow-yellow {
+  box-shadow: 0 0 15px rgba(234, 179, 8, 0.25), inset 0 0 15px rgba(234, 179, 8, 0.1);
+  border-color: rgba(234, 179, 8, 0.5);
+}
+
+.text-glow-cyan {
+  text-shadow: 0 0 8px rgba(6, 182, 212, 0.6);
+}
+
+.text-glow-magenta {
+  text-shadow: 0 0 8px rgba(217, 70, 239, 0.6);
+}
+
+/* Decryption text scanning effect */
+@keyframes matrix-scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.matrix-scanner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #06b6d4, transparent);
+  box-shadow: 0 0 10px #06b6d4;
+  animation: matrix-scan 2.5s infinite linear;
+}
+
+/* Keyframes for the Slot Machine Spin */
+@keyframes spin-slot {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-80%); }
+}
+
+.animate-spin-slot {
+  animation: spin-slot 0.4s infinite linear;
+}
+
+/* Hologram visual glitch */
+@keyframes glitch-anim {
+  0% { clip-path: inset(40% 0 61% 0); }
+  20% { clip-path: inset(92% 0 1% 0); }
+  40% { clip-path: inset(25% 0 58% 0); }
+  60% { clip-path: inset(80% 0 5% 0); }
+  80% { clip-path: inset(11% 0 76% 0); }
+  100% { clip-path: inset(55% 0 43% 0); }
+}
+
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 2px;
+  text-shadow: -1px 0 #d946ef;
+  top: 0;
+  color: #fff;
+  background: #09090e;
+  overflow: hidden;
+  clip: rect(0, 900px, 0, 0);
+  animation: glitch-anim 2s infinite linear alternate-reverse;
+}
+
+.glitch-text::before {
+  content: attr(data-text);
+  position: absolute;
+  left: -2px;
+  text-shadow: 2px 0 #06b6d4;
+  top: 0;
+  color: #fff;
+  background: #09090e;
+  overflow: hidden;
+  clip: rect(0, 900px, 0, 0);
+  animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+
+/* 3D Tarot card flip utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+
+/* Page-flip animation: card enters center by pivoting on its RIGHT edge (like turning a book page from right to left) */
+@keyframes pageFlipFromRight {
+  0% {
+    transform: rotateY(90deg);
+  }
+  100% {
+    transform: rotateY(0deg);
+  }
+}
+
+/* Page-flip animation: card enters center by pivoting on its LEFT edge (like turning a book page from left to right) */
+@keyframes pageFlipFromLeft {
+  0% {
+    transform: rotateY(-90deg);
+  }
+  100% {
+    transform: rotateY(0deg);
+  }
+}
+
+/* --- Phase 4 Cyber Tarot Decrypter Animations --- */
+
+/* Slow rotating geometric magic circle pentagram */
+@keyframes spin-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 90s infinite linear;
+}
+
+/* Pulsing neon radial magic glow scale */
+@keyframes pulse-slow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.45;
+  }
+}
+.animate-pulse-slow {
+  animation: pulse-slow 8s infinite ease-in-out;
+}
+
+/* Fast rotating multi-color rainbow border (SSR) */
+@keyframes rainbow-fast {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+.animate-rainbow-fast {
+  animation: rainbow-fast 3.5s infinite linear;
+}
+
+/* Smooth neon cyan-magenta color wave border (SR) */
+@keyframes glow-rotate {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+.animate-glow-rotate {
+  animation: glow-rotate 5s infinite ease-in-out;
+}
+
+/* Elastic staggered shuffling: Left Side Card slide-out */
+@keyframes shuffle-left {
+  0%, 100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    z-index: 10;
+  }
+  25% {
+    transform: translate(-140px, -15px) scale(0.96) rotate(-8deg);
+    z-index: 5;
+  }
+  50% {
+    transform: translate(0, 0) scale(0.92) rotate(0deg);
+    z-index: 1;
+  }
+  75% {
+    transform: translate(50px, 10px) scale(0.96) rotate(3deg);
+    z-index: 8;
+  }
+}
+.animate-shuffle-left {
+  animation: shuffle-left 0.85s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Elastic staggered shuffling: Right Side Card slide-out */
+@keyframes shuffle-right {
+  0%, 100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    z-index: 10;
+  }
+  25% {
+    transform: translate(140px, 15px) scale(0.96) rotate(8deg);
+    z-index: 5;
+  }
+  50% {
+    transform: translate(0, 0) scale(0.92) rotate(0deg);
+    z-index: 1;
+  }
+  75% {
+    transform: translate(-50px, -10px) scale(0.96) rotate(-3deg);
+    z-index: 8;
+  }
+}
+.animate-shuffle-right {
+  animation: shuffle-right 0.85s infinite cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* --- Premium holographic shine/glare sweep & rainbow card enhancements --- */
+
+@keyframes holographic-shine {
+  0% {
+    transform: translate(-100%, -100%) rotate(25deg);
+  }
+  100% {
+    transform: translate(100%, 100%) rotate(25deg);
+  }
+}
+
+.holographic-shine-element {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    transparent 28%,
+    rgba(255, 255, 255, 0.03) 33%,
+    rgba(255, 255, 255, 0.35) 45%,
+    rgba(255, 255, 255, 0.03) 57%,
+    transparent 62%,
+    transparent 100%
+  );
+  mix-blend-mode: overlay;
+  transform: translate(-100%, -100%) rotate(25deg);
+  pointer-events: none;
+  z-index: 25;
+  transition: transform 0.1s ease;
+}
+
+/* Hover shine trigger: cards in deck */
+.card-wrapper-shine:hover .holographic-shine-element {
+  animation: holographic-shine 1.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Continuous high-end holographic shimmer when the card is chosen */
+.card-wrapper-shine.is-chosen-shine .holographic-shine-element {
+  animation: holographic-shine 3s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+/* Multi-color pulsing neon shadow for SSR rainbow cards */
+@keyframes ssr-rainbow-glow {
+  0%, 100% {
+    box-shadow: 0 0 35px rgba(139, 92, 246, 0.65), 0 0 15px rgba(239, 68, 68, 0.45);
+    border-color: rgba(239, 68, 68, 0.6);
+  }
+  33% {
+    box-shadow: 0 0 35px rgba(6, 182, 212, 0.65), 0 0 15px rgba(16, 185, 129, 0.45);
+    border-color: rgba(16, 185, 129, 0.6);
+  }
+  66% {
+    box-shadow: 0 0 35px rgba(217, 70, 239, 0.65), 0 0 15px rgba(234, 179, 8, 0.45);
+    border-color: rgba(234, 179, 8, 0.6);
+  }
+}
+
+.animate-ssr-rainbow-glow {
+  animation: ssr-rainbow-glow 4.5s infinite linear;
+}
+
+/* Pulsing neon shadow for Mystic golden cards */
+@keyframes mystic-gold-glow {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(234, 179, 8, 0.45), 0 0 10px rgba(245, 158, 11, 0.25);
+    border-color: rgba(234, 179, 8, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(234, 179, 8, 0.7), 0 0 15px rgba(245, 158, 11, 0.45);
+    border-color: rgba(234, 179, 8, 0.75);
+  }
+}
+
+.animate-mystic-gold-glow {
+  animation: mystic-gold-glow 3s infinite ease-in-out;
+}
+
+/* Shimmering Dynamic Rainbow Text Gradient */
+.text-rainbow {
+  background: linear-gradient(to right, #ff4d4d, #f9a825, #4caf50, #29b6f6, #ab47bc, #ff4d4d);
+  background-size: 400% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rainbow-fast 4s infinite linear;
+}
+
+
+
